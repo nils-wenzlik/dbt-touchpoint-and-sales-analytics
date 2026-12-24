@@ -1,0 +1,33 @@
+version: 2
+
+sources:
+  - name: raw_stape_touchpoints
+    # 2 Leerzeichen für "- name"
+    schema: practise
+    description: stape touchpoints tracking sources, event id, user id, mail, dates, tracking source and device
+    # 4 Leerzeichen für schema, description und tables
+    tables:
+      - name: raw_stape_touchpoints
+        # 6 Leerzeichen für "- name" (Tabelle)
+        columns:
+          # 8 Leerzeichen für columns
+          - name: user_id
+            # 10 Leerzeichen für "- name" (Spalte)
+            data_tests:
+              # 12 Leerzeichen für data_tests
+              - not_null
+              # 14 Leerzeichen für "- not_null"
+          - name: event_timestamp
+            data_tests:
+              - not_null
+        config:
+          # 8 Leerzeichen für config (gilt einmal für die ganze Tabelle)
+          loaded_at_field: "timestamp(event_timestamp)"
+          freshness:
+            warn_after:
+              count: 6
+              period: hour
+            error_after:
+              # Achtung: error_after steht auf derselben Höhe wie warn_after (12 Leerzeichen)
+              count: 1
+              period: day

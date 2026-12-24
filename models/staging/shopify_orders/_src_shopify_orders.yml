@@ -1,0 +1,50 @@
+version: 2
+
+sources:
+  - name: raw_shopify_orders
+    # 2 Leerzeichen für "- name"
+    schema: practise
+    description: table shows everything about orders, currency, mail, order_date and total_order_amount
+    # 4 Leerzeichen für schema, description und tables
+    tables:
+      - name: raw_shopify_orders
+        # 6 Leerzeichen für "- name" (Tabelle)
+        columns:
+          # 8 Leerzeichen für columns
+          - name: order_id
+            # 10 Leerzeichen für "- name" (Spalte)
+            data_tests:
+              # 12 Leerzeichen für data_tests
+              - not_null
+              - unique
+              # 14 Leerzeichen für "- not_null"
+          - name: order_date
+            data_tests:
+              - not_null
+              - unique
+          - name: user_id
+            data_tests:
+              - not_null
+              - unique
+          - name: email
+            data_tests:
+              - not_null
+          - name: order_date
+            data_tests:
+              - unique
+              - not_null
+          - name: total_amount
+            data_tests:
+              - not_null
+ 
+        config:
+          # 8 Leerzeichen für config (gilt einmal für die ganze Tabelle)
+          loaded_at_field: "timestamp(order_date)"
+          freshness:
+            warn_after:
+              count: 6
+              period: hour
+            error_after:
+              # Achtung: error_after steht auf derselben Höhe wie warn_after (12 Leerzeichen)
+              count: 1
+              period: day

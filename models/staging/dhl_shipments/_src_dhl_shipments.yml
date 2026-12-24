@@ -1,0 +1,49 @@
+version: 2
+
+sources:
+  - name: raw_dhl_shipments
+    # 2 Leerzeichen für "- name"
+    schema: practise
+    description: dhl shipments with order id, tracking no, handover time(own company to dhl),delivered at (customers place), delivery status, shipping cost.
+    tables:
+      - name: raw_dhl_shipments
+        # 6 Leerzeichen für "- name" (Tabelle)
+        columns:
+          # 8 Leerzeichen für columns
+          - name: tracking_number
+            # 10 Leerzeichen für "- name" (Spalte)
+            data_tests:
+              # 12 Leerzeichen für data_tests
+              - not_null
+              # 14 Leerzeichen für "- not_null"
+          - name: order_id
+            data_tests:
+              - not_null
+          - name: handover_time
+            data_tests:
+              - not_null
+          - name: delivered_at
+            data_tests:
+              - not_null
+          - name: delivery_status
+            data_tests:
+              - not_null
+          - name: shipping_cost
+            data_tests:
+              - not_null
+          
+
+
+
+        config:
+          # 8 Leerzeichen für config (gilt einmal für die ganze Tabelle)
+          #why handover time, because the company can control that, delivery_at (the customers place) not. I would argue that handover_time can be a more reliable time filter than delivered_at when e.g. its rejected or no one was there multiple times it may show up as null.
+          loaded_at_field: "timestamp(handover_time)"
+          freshness:
+            warn_after:
+              count: 6
+              period: hour
+            error_after:
+              # Achtung: error_after steht auf derselben Höhe wie warn_after (12 Leerzeichen)
+              count: 1
+              period: day

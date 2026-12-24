@@ -1,0 +1,48 @@
+version: 2
+
+sources:
+  - name: raw_fulfillment_process
+    # 2 Leerzeichen für "- name"
+    schema: practise
+    description: fulfillment_id, order id, warehouse id, order received_at, picked_at,packed_at, dispatched_at are in the table.
+    # 4 Leerzeichen für schema, description und tables
+    tables:
+      - name: raw_fulfillment_process
+        # 6 Leerzeichen für "- name" (Tabelle)
+        columns:
+          # 8 Leerzeichen für columns
+          - name: order_id
+            # 10 Leerzeichen für "- name" (Spalte)
+            data_tests:
+              # 12 Leerzeichen für data_tests
+              - not_null
+              # 14 Leerzeichen für "- not_null"
+          - name: warehouse_id
+            data_tests:
+              - not_null
+          - name: order_received_at
+            data_tests:
+              - not_null
+          - name: picked_at
+            data_tests:
+              - not_null
+          - name: packed_at
+            data_tests:
+              - not_null
+          - name: dispatched_at
+            data_tests:
+              - not_null
+
+
+
+        config:
+          # 8 Leerzeichen für config (gilt einmal für die ganze Tabelle)
+          loaded_at_field: "timestamp(dispatched_at)"
+          freshness:
+            warn_after:
+              count: 6
+              period: hour
+            error_after:
+              # Achtung: error_after steht auf derselben Höhe wie warn_after (12 Leerzeichen)
+              count: 1
+              period: day

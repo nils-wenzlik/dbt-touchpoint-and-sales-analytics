@@ -1,0 +1,45 @@
+version: 2
+
+sources:
+  - name: raw_offline_store_sales
+    # 2 Leerzeichen für "- name"
+    schema: practise
+    description: offline store sales with metrics like time, employee id, email, store name, receipt id, total_amount and paymenstore_name
+    # 4 Leerzeichen für schema, description und tables
+    tables:
+      - name: raw_offline_store_sales
+        # 6 Leerzeichen für "- name" (Tabelle)
+        columns:
+          # 8 Leerzeichen für columns
+          - name: store_name
+            # 10 Leerzeichen für "- name" (Spalte)
+            data_tests:
+              # 12 Leerzeichen für data_tests
+              - not_null
+              # 14 Leerzeichen für "- not_null"
+          - name: cashier_employee_id
+            data_tests:
+              - not_null
+          - name: customer_email
+            data_tests:
+              - not_null
+          - name: sale_time
+            data_tests:
+              - not_null
+          - name: total_amount
+            data_tests:
+              - not_null
+
+
+
+        config:
+          # 8 Leerzeichen für config (gilt einmal für die ganze Tabelle)
+          loaded_at_field: "timestamp(sale_time)"
+          freshness:
+            warn_after:
+              count: 6
+              period: hour
+            error_after:
+              # Achtung: error_after steht auf derselben Höhe wie warn_after (12 Leerzeichen)
+              count: 1
+              period: day

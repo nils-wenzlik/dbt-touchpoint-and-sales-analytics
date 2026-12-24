@@ -1,0 +1,36 @@
+version: 2
+
+sources:
+  - name: raw_meta_ads
+    # 2 Leerzeichen für "- name"
+    schema: practise
+    description: campaigns with spend, impressions, clicks and timestamps (demo table without sales)
+    # 4 Leerzeichen für schema, description und tables
+    tables:
+      - name: raw_meta_ads
+        # 6 Leerzeichen für "- name" (Tabelle)
+        columns:
+          # 8 Leerzeichen für columns
+          - name: campaign_id
+            # 10 Leerzeichen für "- name" (Spalte)
+            data_tests:
+              # 12 Leerzeichen für data_tests
+              - not_null
+              # 14 Leerzeichen für "- not_null"
+          - name: date
+            data_tests:
+              - not_null
+          - name: spend
+            data_tests:
+              - not_null
+        config:
+          # 8 Leerzeichen für config (gilt einmal für die ganze Tabelle)
+          loaded_at_field: "timestamp(date)"
+          freshness:
+            warn_after:
+              count: 6
+              period: hour
+            error_after:
+              # Achtung: error_after steht auf derselben Höhe wie warn_after (12 Leerzeichen)
+              count: 1
+              period: day
